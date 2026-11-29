@@ -57,7 +57,6 @@ body {
     width: 90%;
     max-width: 450px;
     border: 2px solid #305020;
-    transition: max-width 900ms ease, box-shadow 900ms ease, transform 900ms ease;
 }
 
 .thermometer-wrapper {
@@ -154,31 +153,10 @@ input::placeholder {
     font-weight: bold;
     margin-bottom: 20px;
     color: #2f4014;
-    transition: font-size 900ms ease, color 900ms ease;
-}
-
-.goal-message {
-    display: none;
-    color: #e06020;
-    font-size: clamp(28px, 5vw, 48px);
-    font-weight: bold;
-    line-height: 1.1;
-    margin-bottom: 12px;
 }
 
 .container.celebrando {
-    animation: pulso-meta 1.4s ease-in-out 2;
-    box-shadow: 0 12px 38px rgba(48, 80, 32, 0.4);
-}
-
-.container.celebrando .goal-message {
-    display: block;
-    animation: entrada-meta 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.container.celebrando .value-display {
-    color: #305020;
-    font-size: clamp(38px, 7vw, 72px);
+    animation: pulso-meta 0.7s ease-in-out 3;
 }
 
 .container.celebrando .thermometer {
@@ -188,11 +166,6 @@ input::placeholder {
 @keyframes pulso-meta {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.035); box-shadow: 0 0 28px rgba(48, 80, 32, 0.45); }
-}
-
-@keyframes entrada-meta {
-    from { opacity: 0; transform: translateY(18px) scale(0.9); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes brilho-tubo {
@@ -205,14 +178,12 @@ input::placeholder {
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 5;
+    z-index: 40;
 }
 
 .confetti span {
     position: absolute;
-    top: -12px;
-    width: 10px;
-    height: 16px;
+    top: -24px;
     border-radius: 2px;
     animation-name: cair-confete;
     animation-timing-function: ease-in;
@@ -221,7 +192,7 @@ input::placeholder {
 
 @keyframes cair-confete {
     to {
-        transform: translateY(105vh) rotate(420deg);
+        transform: translate3d(var(--drift), 105vh, 0) rotate(var(--rotation));
         opacity: 0;
     }
 }
@@ -238,35 +209,70 @@ input::placeholder {
     z-index: 3;
 }
 
-@media (min-width: 900px) {
-    .container.celebrando {
-        max-width: 760px;
-        transform: scale(1.04);
-    }
+.total-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(24, 38, 17, 0.58);
+}
 
-    .container.celebrando .goal-message {
-        font-size: clamp(48px, 6vw, 76px);
-    }
+.total-overlay[hidden] {
+    display: none;
+}
 
-    .container.celebrando .value-display {
-        font-size: clamp(64px, 8vw, 104px);
-    }
+.total-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 30;
+    width: min(900px, calc(100vw - 48px));
+    padding: clamp(28px, 6vw, 64px);
+    border: 3px solid #305020;
+    border-radius: 24px;
+    background: #f4ead4;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -50%);
+    animation: reveal-total 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.total-card[hidden] {
+    display: none;
+}
+
+.total-card h2 {
+    margin-bottom: 18px;
+    color: #305020;
+    font-size: clamp(24px, 4vw, 42px);
+}
+
+.total-card .value-display {
+    margin: 0 0 28px;
+    color: #e06020;
+    font-size: clamp(48px, 12vw, 120px);
+    line-height: 1.1;
+}
+
+.overlay-close {
+    width: auto;
+    min-width: 150px;
+    margin-top: 0;
+}
+
+.total-card .overlay-close {
+    background: linear-gradient(180deg, #4e6a28, #305020);
+}
+
+@keyframes reveal-total {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 24px)) scale(0.92); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .container,
-    .value-display {
-        transition-duration: 0.01ms;
-    }
-
     .container.celebrando,
-    .container.celebrando .goal-message,
-    .container.celebrando .thermometer {
+    .container.celebrando .thermometer,
+    .total-card {
         animation-duration: 0.01ms;
         animation-iteration-count: 1;
     }
 
-    .confetti span {
-        animation-duration: 0.01ms !important;
-    }
 }

@@ -34,12 +34,17 @@
             </div>
         </div>
 
-        <div class="goal-message" aria-live="polite">ALVO ALCANÇADO!</div>
-        <div class="value-display">0,00R$</div>
         <input type="number" id="amount" placeholder="Digite o valor">
         <button onclick="addMoney()">Adicionar</button>
         <button onclick="removeMoney()">Remover</button>
         <button onclick="revealAmount()">Revelar Total Arrecadado</button>
+    </div>
+
+    <div class="total-overlay" id="total-overlay" hidden></div>
+    <div class="total-card" id="total-card" role="dialog" aria-modal="true" aria-labelledby="total-title" hidden>
+        <h2 id="total-title">Total arrecadado</h2>
+        <div class="value-display" aria-live="polite">0,00R$</div>
+        <button class="overlay-close" type="button" onclick="hideTotalOverlay()">Fechar</button>
     </div>
 
     <script src="script.js"></script>
