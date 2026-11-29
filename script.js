@@ -39,14 +39,14 @@ function removeMoney() {
 function revealAmount() {
     document.querySelector(".value-display").style.visibility = "visible";
     updateThermometer(true);
-    if (total > meta) celebrate();
+    if (total >= meta) celebrate();
 }
 
 function showIfOverGoal() {
     let valueDisplay = document.querySelector(".value-display");
     let alreadyVisible = valueDisplay.style.visibility === "visible";
 
-    if (total > meta) {
+    if (total >= meta) {
         valueDisplay.style.visibility = "visible";
         updateThermometer(true);
         celebrate();
