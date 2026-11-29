@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termômetro de Doações | Missões Nacionais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="logo-canto" role="img" aria-label="Para que todo o Brasil ouça"></div>
+
+    <div class="header">
+        <h1>META DE ARRECADAÇÃO</h1>
+        <p>Missões Nacionais</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="container">
+        <div class="thermometer-wrapper">
+            <div class="labels">
+                <span>5000</span>
+                <span>4000</span>
+                <span>3000</span>
+                <span>2000</span>
+                <span>1000</span>
+                <span>0</span>
+            </div>
+
+            <div class="thermometer-container">
+                <div class="thermometer">
+                    <div class="progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="value-display">0,00R$</div>
+        <input type="number" id="amount" placeholder="Digite o valor">
+        <button onclick="addMoney()">Adicionar</button>
+        <button onclick="removeMoney()">Remover</button>
+        <button onclick="revealAmount()">Revelar Total Arrecadado</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

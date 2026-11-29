@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #305020;
+    color: #2f4014;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 28px 16px;
+}
+
+/* Título estilizado */
+.header {
+    margin-bottom: 20px;
+    text-align: center;
+    background: rgba(244, 234, 210, 0.92);
+    border: 2px solid #305020;
+    padding: 12px 28px;
+    border-radius: 14px;
+}
+
+.header h1 {
+    font-size: 35px;
+    font-weight: bold;
+    color: #2f4014;
+}
+
+.header p {
+    font-size: 20px;
+}
+
+.divider {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #e06020, #f09020);
+    margin: 6px auto;
+    border-radius: 5px;
+}
+
+.container {
+    background: rgba(244, 234, 210, 0.94);
+    padding: 30px;
+    box-shadow: 0 8px 22px rgba(48, 80, 32, 0.22);
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    border: 2px solid #305020;
+}
+
+.thermometer-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 300px;
+}
+
+.labels span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2f4014;
+}
+
+.thermometer-container {
+    display: flex;
+    justify-content: center;
+}
+
+.thermometer {
+    width: 60px;
+    height: 300px;
+    background: linear-gradient(to bottom, #f7f0de, #e4d4b0);
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #305020;
+    box-shadow: inset 0 0 12px rgba(48, 80, 32, 0.18);
+}
+
+.progress {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    background: #e06020;
+    transition: height 7s ease-in-out, background 7s ease-in-out;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 100%;
+    border: 2px solid #808020;
+    border-radius: 10px;
+    text-align: center;
+    background: #f7f1e2;
+    color: #2f4014;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 18px;
+    background: linear-gradient(180deg, #f09020, #e06020);
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    width: 100%;
+    font-weight: bold;
+    color: #f7f1e2;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: linear-gradient(180deg, #f0a040, #c45318);
+    transform: scale(1.05);
+}
+
+button:last-of-type {
+    background: linear-gradient(180deg, #4e6a28, #305020);
+}
+
+button:last-of-type:hover {
+    background: linear-gradient(180deg, #608032, #3d5420);
+}
+
+input::placeholder {
+    color: #6d7a40;
+}
+
+.value-display {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2f4014;
+}
+
+.container.celebrando {
+    animation: pulso-meta 0.7s ease-in-out 3;
+}
+
+.container.celebrando .value-display {
+    animation: destaque-valor 1.1s ease;
+    color: #305020;
+}
+
+.container.celebrando .thermometer {
+    animation: brilho-tubo 0.7s ease-in-out 3;
+}
+
+@keyframes pulso-meta {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); box-shadow: 0 0 28px rgba(48, 80, 32, 0.45); }
+}
+
+@keyframes destaque-valor {
+    0% { transform: scale(0.8); }
+    45% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+@keyframes brilho-tubo {
+    0%, 100% { box-shadow: inset 0 0 12px rgba(48, 80, 32, 0.18); }
+    50% { box-shadow: 0 0 18px rgba(224, 96, 32, 0.75), inset 0 0 12px rgba(48, 80, 32, 0.18); }
+}
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.confetti span {
+    position: absolute;
+    top: -12px;
+    width: 10px;
+    height: 16px;
+    border-radius: 2px;
+    animation-name: cair-confete;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+@keyframes cair-confete {
+    to {
+        transform: translateY(105vh) rotate(420deg);
+        opacity: 0;
+    }
+}
+
+.logo-canto {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    width: min(148px, 24vw);
+    aspect-ratio: 5840 / 5478;
+    background-color: #f4ead4;
+    -webkit-mask: url("Logo colorida.png") center / contain no-repeat;
+    mask: url("Logo colorida.png") center / contain no-repeat;
+    z-index: 3;
+}
